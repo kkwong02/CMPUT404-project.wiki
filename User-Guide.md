@@ -40,4 +40,9 @@ Go to your friends list, either through the feed or in your profile. Click `Dele
 # Following
 Follow or unfollow a user by clicking the `Follow` or `Unfollow` button.
 
+# Account Settings
+Expand the menu in the top right corner and click `Account Settings`. Update your information and click `Update`.
 
+# Admin
+### Activate user
+Check the is_active box to activate user.
