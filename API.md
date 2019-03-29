@@ -303,7 +303,7 @@ Based on APIView
 |---|---|
 |`GET` | Is currently not implemented. Used to check if user1 is friends with user2. |
 
-_______________________________________________
+
 ##FriendRequestView
 Based on APIView
 
@@ -313,7 +313,6 @@ Based on APIView
 |`GET` | Method is not allowed
 |`POST` | used to send a friend request to a user on another server
 
-example POST http://frandzone.herokuapp.com/api/friendrequest
 example post body:
 
 ```
@@ -332,15 +331,13 @@ example post body:
     "id": "https://frandzone.herokuapp.com/api/author/aa546a8f-ad00-479c-becb-e958ad06c5df/",
   }
 }
-```
+
 ```
 response:
 200 OK
-```json
 {
   "query": "friendrequest",
   "sucess": true,
   "message": "Friend request sent"
 }
 ```
-
