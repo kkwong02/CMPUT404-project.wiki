@@ -14,12 +14,136 @@ The view for endpoints `/posts`, `/posts/{post_id}`, `posts/{post_id}/comments`.
 |---|---|
 |`GET`| returns all public posts on the server. |
 
+example get response:
+``` json
+{
+  "query": "posts",
+  "count": 1023,
+  "size": 50,
+  "next": "http://service/author/posts?page=5",
+  "previous": " http://service/author/posts?page=3",
+  "posts": [
+    {
+      "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+      "title": "A post title about a post about web dev",
+      "source": "http://lastplaceigotthisfrom.com/posts/yyyyy",
+      "origin": "http://whereitcamefrom.com/posts/zzzzz",
+      "description": "This post discusses stuff -- brief",
+      "contentType": "text/plain",
+      "content": "stuffs",
+      "author": {
+        "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+        "email": "lara@lara.com",
+        "bio": "Hi, I am lara",
+        "host": "http://127.0.0.1:5454",
+        "firstName": "Lara",
+        "lastName": "Smith",
+        "displayName": "Greg Johnson",
+        "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+        "github": "http://github.com/gjohnson"
+      },
+      "categories": [
+        "web",
+        "tutorial"
+      ],
+      "count": 1023,
+      "size": 50,
+      "next": "http://service/posts/{post_id}/comments",
+      "comments": [
+        {
+          "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+          "contentType": "text/plain",
+          "comment": "Sick Old English",
+          "published": "2015-03-09T13:07:04+00:00",
+          "author": {
+            "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+            "email": "lara@lara.com",
+            "bio": "Hi, I am lara",
+            "host": "http://127.0.0.1:5454",
+            "firstName": "Lara",
+            "lastName": "Smith",
+            "displayName": "Greg Johnson",
+            "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+            "github": "http://github.com/gjohnson"
+          }
+        }
+      ],
+      "published": "2015-03-09T13:07:04+00:00",
+      "visibility": "PUBLIC",
+      "visibleTo": [
+        "Jeff Dean"
+      ],
+      "unlisted": true
+    }
+  ]
+}
+```
+
 
 ### posts/{post_id} 
 |Method|Action|
 |---|---|
 |`GET`|returns the details of a specific post|
 
+example get response:
+```json
+{
+  "query": "getPost",
+  "post": {
+    "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+    "title": "A post title about a post about web dev",
+    "source": "http://lastplaceigotthisfrom.com/posts/yyyyy",
+    "origin": "http://whereitcamefrom.com/posts/zzzzz",
+    "description": "This post discusses stuff -- brief",
+    "contentType": "text/plain",
+    "content": "stuffs",
+    "author": {
+      "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "email": "lara@lara.com",
+      "bio": "Hi, I am lara",
+      "host": "http://127.0.0.1:5454",
+      "firstName": "Lara",
+      "lastName": "Smith",
+      "displayName": "Greg Johnson",
+      "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "github": "http://github.com/gjohnson"
+    },
+    "categories": [
+      "web",
+      "tutorial"
+    ],
+    "count": 1023,
+    "size": 50,
+    "next": "http://service/posts/{post_id}/comments",
+    "comments": [
+      {
+        "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+        "contentType": "text/plain",
+        "comment": "Sick Old English",
+        "published": "2015-03-09T13:07:04+00:00",
+        "author": {
+          "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+          "email": "lara@lara.com",
+          "bio": "Hi, I am lara",
+          "host": "http://127.0.0.1:5454",
+          "firstName": "Lara",
+          "lastName": "Smith",
+          "displayName": "Greg Johnson",
+          "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+          "github": "http://github.com/gjohnson"
+        }
+      }
+    ],
+    "published": "2015-03-09T13:07:04+00:00",
+    "visibility": "PUBLIC",
+    "visibleTo": [
+      "Jeff Dean"
+    ],
+    "unlisted": true
+  }
+}
+
+```
 
 ### posts/{post_id}/comments
 implemented in the `comments()` method.
@@ -29,6 +153,60 @@ implemented in the `comments()` method.
 |`GET`| returns a list of comments for the post|
 |`POST` | is currently not implemented. Will create a new comment on the post|
 
+example get response:
+```json
+{
+  "query": "comments",
+  "count": 1023,
+  "size": 50,
+  "next": "http://service/posts/{post_id}/comments?page=5",
+  "previous": "http://service/posts/{post_id}/comments?page=3",
+  "comments": [
+    {
+      "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+      "contentType": "text/plain",
+      "comment": "Sick Old English",
+      "published": "2015-03-09T13:07:04+00:00",
+      "author": {
+        "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+        "email": "lara@lara.com",
+        "bio": "Hi, I am lara",
+        "host": "http://127.0.0.1:5454",
+        "firstName": "Lara",
+        "lastName": "Smith",
+        "displayName": "Greg Johnson",
+        "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+        "github": "http://github.com/gjohnson"
+      }
+    }
+  ]
+}
+```
+
+example post body:
+```json
+{
+  "query": "addComment",
+  "post": {
+    "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+    "contentType": "text/plain",
+    "comment": "Sick Old English",
+    "published": "2015-03-09T13:07:04+00:00",
+    "author": {
+      "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "email": "lara@lara.com",
+      "bio": "Hi, I am lara",
+      "host": "http://127.0.0.1:5454",
+      "firstName": "Lara",
+      "lastName": "Smith",
+      "displayName": "Greg Johnson",
+      "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "github": "http://github.com/gjohnson"
+    }
+  }
+}
+```
+
 ## AuthorViewset
 Based on ModelViewSet
 ### /author/ 
@@ -36,11 +214,42 @@ Based on ModelViewSet
 |---|---|
 |`GET` | get a list of all authors on the server.|
 
+example get response:
+```json
+{
+  "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+  "email": "lara@lara.com",
+  "bio": "Hi, I am lara",
+  "host": "http://127.0.0.1:5454",
+  "firstName": "Lara",
+  "lastName": "Smith",
+  "displayName": "Greg Johnson",
+  "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+  "github": "http://github.com/gjohnson",
+  "friends": [
+    {
+      "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "email": "lara@lara.com",
+      "bio": "Hi, I am lara",
+      "host": "http://127.0.0.1:5454",
+      "firstName": "Lara",
+      "lastName": "Smith",
+      "displayName": "Greg Johnson",
+      "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "github": "http://github.com/gjohnson"
+    }
+  ]
+}
+```
+
 
 ### /author/{author_id}
 |Method|Action|
 |---|---|
 |`GET`| request to get details of a specific author|
+
+```json
+```
 
 ### /author/{author_id}/friend
 requests handled by the `friend()` method.
