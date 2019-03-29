@@ -99,26 +99,53 @@ example response:
 |`GET`|returns the details of a specific post|
 
 
-example get response:
+example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a6e7525445:
 ```json
 {
-  "id": "b701f3f5-2c04-4c47-981b-03443815d1fa",
-  "title": "Public post",
-  "source": "https://young-plains-33934.herokuapp.com/posts/b701f3f5-2c04-4c47-981b-03443815d1fa",
-  "origin": "https://young-plains-33934.herokuapp.com/posts/b701f3f5-2c04-4c47-981b-03443815d1fa",
+  "id": "7eb2b66a-8542-4a56-8047-f2a6e7525445",
+  "title": "Test Post",
+  "source": "",
+  "origin": "",
   "description": "test",
   "contentType": "text/plain",
-  "content": "test",
+  "content": "Hello world",
   "author": {
-    "id": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+    "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
     "host": null,
-    "displayName": "carrol",
-    "url": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+    "displayName": "frandly-admin",
+    "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
     "github": null
   },
   "categories": [],
-  "comments": [],
-  "published": "2019-03-29T17:44:08.471013Z",
+  "comments": [
+    {
+      "id": "5df292cb-1f9c-475d-b5a0-a97a4c0ed727",
+      "contentType": "text/plain",
+      "comment": "I comment my own stuff",
+      "published": "2019-03-29T17:53:02.931432Z",
+      "author": {
+        "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "host": null,
+        "displayName": "frandly-admin",
+        "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "github": null
+      }
+    },
+    {
+      "id": "d8c7b631-e1c8-45ae-a555-5d923835bbd0",
+      "contentType": "text/plain",
+      "comment": "i comment again",
+      "published": "2019-03-29T17:53:14.960149Z",
+      "author": {
+        "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "host": null,
+        "displayName": "frandly-admin",
+        "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "github": null
+      }
+    }
+  ],
+  "published": "2019-03-29T17:44:52.807511Z",
   "visibility": "Public",
   "visibleTo": [],
   "unlisted": false
