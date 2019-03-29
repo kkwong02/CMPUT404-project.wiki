@@ -216,7 +216,34 @@ Based on ModelViewSet
 
 example get response:
 ```json
-
+{
+    "count": 3,
+    "size": 50,
+    "query": "authors",
+    "authors": [
+        {
+            "id": "https://frandzone.herokuapp.com/api/author/fbf337e0-57d9-4f40-bd5b-0671844a0043/",
+            "host": "http://frandzone.herokuapp.com/api/",
+            "displayName": "",
+            "url": "https://frandzone.herokuapp.com/api/author/fbf337e0-57d9-4f40-bd5b-0671844a0043/",
+            "github": null
+        },
+        {
+            "id": "https://frandzone.herokuapp.com/api/author/0b7bcbab-afca-45ec-be41-06748078590e/",
+            "host": "http://frandzone.herokuapp.com/api/",
+            "displayName": "",
+            "url": "https://frandzone.herokuapp.com/api/author/0b7bcbab-afca-45ec-be41-06748078590e/",
+            "github": null
+        },
+        {
+            "id": "https://frandzone.herokuapp.com/api/author/a374c56d-df13-4147-9906-d3dbb059d79c/",
+            "host": "http://frandzone.herokuapp.com/api/",
+            "displayName": "",
+            "url": "https://frandzone.herokuapp.com/api/author/a374c56d-df13-4147-9906-d3dbb059d79c/",
+            "github": null
+        }
+    ]
+}
 ```
 
 
