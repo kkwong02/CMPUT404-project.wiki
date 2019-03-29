@@ -305,7 +305,7 @@ Based on APIView
 
 
 
-##FriendRequestView
+## FriendRequestView
 Based on APIView
 
 ### /friendrequest
