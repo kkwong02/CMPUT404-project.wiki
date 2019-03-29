@@ -200,11 +200,36 @@ example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a
 
 example post body:
 ```json
+{
+  "query": "addComment",
+  "post": {
+    "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+    "contentType": "text/plain",
+    "comment": "Supppp",
+    "published": "2015-03-09T13:07:04+00:00",
+    "author": {
+      "id": "http://frandzone.herokuapp.com/api/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "email": "moi@gmail.com",
+      "bio": "nihao",
+      "host": "http://frandzone.herokuapp.com/",
+      "firstName": "Moi",
+      "lastName": "Toi",
+      "displayName": "moi",
+      "url": "http://frandzone.herokuapp.com/api/author/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+      "github": "http://github.com/moi"
+    }
+  }
+}
 
 ```
 response:
 200 OK
 ```json
+{
+  "query": "addComment",
+  "type": true,
+  "message": "Comment added"
+}
 
 ```
 
