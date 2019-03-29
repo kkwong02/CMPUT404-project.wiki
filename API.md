@@ -302,3 +302,45 @@ Based on APIView
 |Method|Action|
 |---|---|
 |`GET` | Is currently not implemented. Used to check if user1 is friends with user2. |
+
+_______________________________________________
+##FriendRequestView
+Based on APIView
+
+### /friendrequest
+|Method|Action|
+|---|---|
+|`GET` | Method is not allowed
+|`POST` | used to send a friend request to a user on another server
+
+example POST http://frandzone.herokuapp.com/api/friendrequest
+example post body:
+
+```
+{
+  "query": "friendrequest",
+  "author": {
+    "id": "https://young-plains-33934.herokuapp.com/api/author/5d342a2d-19f0-4b8f-8634-e0745ac24a93",
+    "host": "https://young-plains-33934.herokuapp.com/",
+    "displayName": "Greg Johnson",
+    "id": "https://young-plains-33934.herokuapp.com/api/author/5d342a2d-19f0-4b8f-8634-e0745ac24a93"
+  },
+  "friend": {
+    "id": "https://frandzone.herokuapp.com/api/author/aa546a8f-ad00-479c-becb-e958ad06c5df/",
+    "host": "https://frandzone.herokuapp.com",
+    "displayName": "Lara Croft",
+    "id": "https://frandzone.herokuapp.com/api/author/aa546a8f-ad00-479c-becb-e958ad06c5df/",
+  }
+}
+```
+```
+response:
+200 OK
+```json
+{
+  "query": "friendrequest",
+  "sucess": true,
+  "message": "Friend request sent"
+}
+```
+
