@@ -14,7 +14,8 @@ The view for endpoints `/posts`, `/posts/{post_id}`, `posts/{post_id}/comments`.
 |---|---|
 |`GET`| returns all public posts on the server. |
 
-example get response:
+example response:
+200 OK
 ``` json
 {
   "count": 3,
@@ -97,6 +98,7 @@ example get response:
 |---|---|
 |`GET`|returns the details of a specific post|
 
+
 example get response:
 ```json
 {
@@ -132,6 +134,7 @@ implemented in the `comments()` method.
 |`POST` | is currently not implemented. Will create a new comment on the post|
 
 example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a6e7525445/comments:
+200 OK
 ```json
 {
   "count": 2,
@@ -172,43 +175,41 @@ example post body:
 ```json
 
 ```
+response:
+200 OK
+```json
+
+```
 
 ## AuthorViewset
 Based on ModelViewSet
-### /author/ 
+### /author 
 |Method|Action|
 |---|---|
 |`GET` | get a list of all authors on the server.|
 
-example get response:
+example GET http://frandzone.herokuapp.com/api/author:
 ```json
 {
-    "count": 3,
-    "size": 50,
-    "query": "authors",
-    "authors": [
-        {
-            "id": "https://frandzone.herokuapp.com/api/author/fbf337e0-57d9-4f40-bd5b-0671844a0043/",
-            "host": "http://frandzone.herokuapp.com/api/",
-            "displayName": "",
-            "url": "https://frandzone.herokuapp.com/api/author/fbf337e0-57d9-4f40-bd5b-0671844a0043/",
-            "github": null
-        },
-        {
-            "id": "https://frandzone.herokuapp.com/api/author/0b7bcbab-afca-45ec-be41-06748078590e/",
-            "host": "http://frandzone.herokuapp.com/api/",
-            "displayName": "",
-            "url": "https://frandzone.herokuapp.com/api/author/0b7bcbab-afca-45ec-be41-06748078590e/",
-            "github": null
-        },
-        {
-            "id": "https://frandzone.herokuapp.com/api/author/a374c56d-df13-4147-9906-d3dbb059d79c/",
-            "host": "http://frandzone.herokuapp.com/api/",
-            "displayName": "",
-            "url": "https://frandzone.herokuapp.com/api/author/a374c56d-df13-4147-9906-d3dbb059d79c/",
-            "github": null
-        }
-    ]
+  "count": 2,
+  "size": 50,
+  "query": "authors",
+  "authors": [
+    {
+      "id": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
+      "host": null,
+      "displayName": "cmput404team10",
+      "url": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
+      "github": null
+    },
+    {
+      "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+      "host": null,
+      "displayName": "frandly-admin",
+      "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+      "github": null
+    }
+  ]
 }
 ```
 
@@ -218,41 +219,32 @@ example get response:
 |---|---|
 |`GET`| request to get details of a specific author|
 
-example get response:
+example GET http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976:
 ```json
 {
-  "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-  "email": "lara@lara.com",
-  "bio": "Hi, I am lara",
-  "host": "http://127.0.0.1:5454",
-  "firstName": "Lara",
-  "lastName": "Smith",
-  "displayName": "Greg Johnson",
-  "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-  "github": "http://github.com/gjohnson",
-  "friends": [
-    {
-      "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-      "email": "lara@lara.com",
-      "bio": "Hi, I am lara",
-      "host": "http://127.0.0.1:5454",
-      "firstName": "Lara",
-      "lastName": "Smith",
-      "displayName": "Greg Johnson",
-      "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-      "github": "http://github.com/gjohnson"
-    }
-  ]
+  "id": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
+  "host": null,
+  "displayName": "cmput404team10",
+  "url": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
+  "github": null
 }
 ```
 
-### /author/{author_id}/friend
-requests handled by the `friend()` method.
+### /author/{author_id}/friends
+requests handled by the `FriendsView` class.
 
 |Method|Action|
 |---|---|
 |`GET`| return all friends of an author|
 |`POST`| used to query if a list of authors is a friend of the author specified in the URL parameter|
+
+example GET http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976/friends: 
+```json
+{
+  "query": "friends",
+  "authors": []
+}
+```
 
 example post body:
 ``` json
@@ -265,6 +257,16 @@ example post body:
   ]
 }
 ```
+response:
+200 OK
+```json
+{
+  "query": "friends",
+  "author": "author_id",
+  "authors": []
+}
+```
+
 
 ## AreFriendsView
 Based on APIView
