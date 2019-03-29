@@ -304,6 +304,7 @@ Based on APIView
 |`GET` | Is currently not implemented. Used to check if user1 is friends with user2. |
 
 
+
 ##FriendRequestView
 Based on APIView
 
