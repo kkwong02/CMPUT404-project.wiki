@@ -334,6 +334,7 @@ example post body:
 
 ```
 response:
+```
 200 OK
 {
   "query": "friendrequest",
