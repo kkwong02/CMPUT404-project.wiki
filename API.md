@@ -17,63 +17,75 @@ The view for endpoints `/posts`, `/posts/{post_id}`, `posts/{post_id}/comments`.
 example get response:
 ``` json
 {
-  "query": "posts",
-  "count": 1023,
+  "count": 3,
   "size": 50,
-  "next": "http://service/author/posts?page=5",
-  "previous": " http://service/author/posts?page=3",
+  "query": "posts",
   "posts": [
     {
-      "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-      "title": "A post title about a post about web dev",
-      "source": "http://lastplaceigotthisfrom.com/posts/yyyyy",
-      "origin": "http://whereitcamefrom.com/posts/zzzzz",
-      "description": "This post discusses stuff -- brief",
-      "contentType": "text/plain",
-      "content": "stuffs",
+      "id": "be5fc2ca-e9b0-4793-a1b5-5b1974b6d720",
+      "title": "tv",
+      "source": "https://young-plains-33934.herokuapp.com/posts/be5fc2ca-e9b0-4793-a1b5-5b1974b6d720",
+      "origin": "https://young-plains-33934.herokuapp.com/posts/be5fc2ca-e9b0-4793-a1b5-5b1974b6d720",
+      "description": "test",
+      "contentType": "text/markdown",
+      "content": "! [Image](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMsU1kW0n_cT5lF8ylhwyjLCZ4QV49q0CMwrC5svVJklHUr0m3)\r\n\r\n![what](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMsU1kW0n_cT5lF8ylhwyjLCZ4QV49q0CMwrC5svVJklHUr0m3)",
       "author": {
-        "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-        "email": "lara@lara.com",
-        "bio": "Hi, I am lara",
-        "host": "http://127.0.0.1:5454",
-        "firstName": "Lara",
-        "lastName": "Smith",
-        "displayName": "Greg Johnson",
-        "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-        "github": "http://github.com/gjohnson"
+        "id": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+        "host": null,
+        "displayName": "carrol",
+        "url": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+        "github": null
       },
-      "categories": [
-        "web",
-        "tutorial"
-      ],
-      "count": 1023,
-      "size": 50,
-      "next": "http://service/posts/{post_id}/comments",
-      "comments": [
-        {
-          "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-          "contentType": "text/plain",
-          "comment": "Sick Old English",
-          "published": "2015-03-09T13:07:04+00:00",
-          "author": {
-            "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-            "email": "lara@lara.com",
-            "bio": "Hi, I am lara",
-            "host": "http://127.0.0.1:5454",
-            "firstName": "Lara",
-            "lastName": "Smith",
-            "displayName": "Greg Johnson",
-            "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-            "github": "http://github.com/gjohnson"
-          }
-        }
-      ],
-      "published": "2015-03-09T13:07:04+00:00",
-      "visibility": "PUBLIC",
-      "visibleTo": [
-        "Jeff Dean"
-      ],
-      "unlisted": true
+      "categories": [],
+      "comments": [],
+      "published": "2019-03-29T17:44:08.343492Z",
+      "visibility": "Public",
+      "visibleTo": [],
+      "unlisted": false
+    },
+    {
+      "id": "53ec6f9a-2148-465e-988b-9534315ec94d",
+      "title": "title",
+      "source": "https://young-plains-33934.herokuapp.com/posts/53ec6f9a-2148-465e-988b-9534315ec94d",
+      "origin": "https://young-plains-33934.herokuapp.com/posts/53ec6f9a-2148-465e-988b-9534315ec94d",
+      "description": "what is description for?",
+      "contentType": "text/plain",
+      "content": "contents adskj fdslajf sdakljf dsa",
+      "author": {
+        "id": "http://frandzone.herokuapp.com/api/author/4dfcf759-73bf-4433-81ac-ee42bf57b1ce",
+        "host": null,
+        "displayName": "johndoe",
+        "url": "http://frandzone.herokuapp.com/api/author/4dfcf759-73bf-4433-81ac-ee42bf57b1ce",
+        "github": null
+      },
+      "categories": [],
+      "comments": [],
+      "published": "2019-03-29T17:44:08.449047Z",
+      "visibility": "Public",
+      "visibleTo": [],
+      "unlisted": false
+    },
+    {
+      "id": "b701f3f5-2c04-4c47-981b-03443815d1fa",
+      "title": "Public post",
+      "source": "https://young-plains-33934.herokuapp.com/posts/b701f3f5-2c04-4c47-981b-03443815d1fa",
+      "origin": "https://young-plains-33934.herokuapp.com/posts/b701f3f5-2c04-4c47-981b-03443815d1fa",
+      "description": "test",
+      "contentType": "text/plain",
+      "content": "test",
+      "author": {
+        "id": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+        "host": null,
+        "displayName": "carrol",
+        "url": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+        "github": null
+      },
+      "categories": [],
+      "comments": [],
+      "published": "2019-03-29T17:44:08.471013Z",
+      "visibility": "Public",
+      "visibleTo": [],
+      "unlisted": false
     }
   ]
 }
@@ -88,61 +100,27 @@ example get response:
 example get response:
 ```json
 {
-  "query": "getPost",
-  "post": {
-    "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-    "title": "A post title about a post about web dev",
-    "source": "http://lastplaceigotthisfrom.com/posts/yyyyy",
-    "origin": "http://whereitcamefrom.com/posts/zzzzz",
-    "description": "This post discusses stuff -- brief",
-    "contentType": "text/plain",
-    "content": "stuffs",
-    "author": {
-      "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-      "email": "lara@lara.com",
-      "bio": "Hi, I am lara",
-      "host": "http://127.0.0.1:5454",
-      "firstName": "Lara",
-      "lastName": "Smith",
-      "displayName": "Greg Johnson",
-      "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-      "github": "http://github.com/gjohnson"
-    },
-    "categories": [
-      "web",
-      "tutorial"
-    ],
-    "count": 1023,
-    "size": 50,
-    "next": "http://service/posts/{post_id}/comments",
-    "comments": [
-      {
-        "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-        "contentType": "text/plain",
-        "comment": "Sick Old English",
-        "published": "2015-03-09T13:07:04+00:00",
-        "author": {
-          "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-          "email": "lara@lara.com",
-          "bio": "Hi, I am lara",
-          "host": "http://127.0.0.1:5454",
-          "firstName": "Lara",
-          "lastName": "Smith",
-          "displayName": "Greg Johnson",
-          "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-          "github": "http://github.com/gjohnson"
-        }
-      }
-    ],
-    "published": "2015-03-09T13:07:04+00:00",
-    "visibility": "PUBLIC",
-    "visibleTo": [
-      "Jeff Dean"
-    ],
-    "unlisted": true
-  }
+  "id": "b701f3f5-2c04-4c47-981b-03443815d1fa",
+  "title": "Public post",
+  "source": "https://young-plains-33934.herokuapp.com/posts/b701f3f5-2c04-4c47-981b-03443815d1fa",
+  "origin": "https://young-plains-33934.herokuapp.com/posts/b701f3f5-2c04-4c47-981b-03443815d1fa",
+  "description": "test",
+  "contentType": "text/plain",
+  "content": "test",
+  "author": {
+    "id": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+    "host": null,
+    "displayName": "carrol",
+    "url": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
+    "github": null
+  },
+  "categories": [],
+  "comments": [],
+  "published": "2019-03-29T17:44:08.471013Z",
+  "visibility": "Public",
+  "visibleTo": [],
+  "unlisted": false
 }
-
 ```
 
 ### posts/{post_id}/comments
@@ -153,30 +131,37 @@ implemented in the `comments()` method.
 |`GET`| returns a list of comments for the post|
 |`POST` | is currently not implemented. Will create a new comment on the post|
 
-example get response:
+example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a6e7525445/comments:
 ```json
 {
-  "query": "comments",
-  "count": 1023,
+  "count": 2,
   "size": 50,
-  "next": "http://service/posts/{post_id}/comments?page=5",
-  "previous": "http://service/posts/{post_id}/comments?page=3",
+  "query": "comments",
   "comments": [
     {
-      "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+      "id": "5df292cb-1f9c-475d-b5a0-a97a4c0ed727",
       "contentType": "text/plain",
-      "comment": "Sick Old English",
-      "published": "2015-03-09T13:07:04+00:00",
+      "comment": "I comment my own stuff",
+      "published": "2019-03-29T17:53:02.931432Z",
       "author": {
-        "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-        "email": "lara@lara.com",
-        "bio": "Hi, I am lara",
-        "host": "http://127.0.0.1:5454",
-        "firstName": "Lara",
-        "lastName": "Smith",
-        "displayName": "Greg Johnson",
-        "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-        "github": "http://github.com/gjohnson"
+        "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "host": null,
+        "displayName": "frandly-admin",
+        "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "github": null
+      }
+    },
+    {
+      "id": "d8c7b631-e1c8-45ae-a555-5d923835bbd0",
+      "contentType": "text/plain",
+      "comment": "i comment again",
+      "published": "2019-03-29T17:53:14.960149Z",
+      "author": {
+        "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "host": null,
+        "displayName": "frandly-admin",
+        "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
+        "github": null
       }
     }
   ]
@@ -185,26 +170,7 @@ example get response:
 
 example post body:
 ```json
-{
-  "query": "addComment",
-  "post": {
-    "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-    "contentType": "text/plain",
-    "comment": "Sick Old English",
-    "published": "2015-03-09T13:07:04+00:00",
-    "author": {
-      "id": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-      "email": "lara@lara.com",
-      "bio": "Hi, I am lara",
-      "host": "http://127.0.0.1:5454",
-      "firstName": "Lara",
-      "lastName": "Smith",
-      "displayName": "Greg Johnson",
-      "url": "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-      "github": "http://github.com/gjohnson"
-    }
-  }
-}
+
 ```
 
 ## AuthorViewset
