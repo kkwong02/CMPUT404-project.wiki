@@ -298,11 +298,20 @@ response:
 ## AreFriendsView
 Based on APIView
 
-### /author/<authorid1>/friends/<service2>/author/<authorid2>
+### /author/<authorid1>/friends/<authorid2>
 |Method|Action|
 |---|---|
-|`GET` | Is currently not implemented. Used to check if user1 is friends with user2. |
-
+|`GET` | Used to check if user1 is friends with user2. |
+```
+{
+  "query": "friends",
+  "friends": true,
+  "authors": [
+    "http://frandzone.herokuapp.com/api/author/17b227f6-e7c7-4618-96fd-f1c447517520",
+    "http://frandzone.herokuapp.com/api/author/da525e9d-ed3c-4167-95b3-771590c47041"
+  ]
+}
+```
 
 
 ## FriendRequestView
