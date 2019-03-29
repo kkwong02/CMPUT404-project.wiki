@@ -46,3 +46,5 @@ Expand the menu in the top right corner and click `Account Settings`. Update you
 # Admin
 ### Activate user
 Check the is_active box to activate user.
+### Adding a node
+We can add nodes to other servers to connect 
