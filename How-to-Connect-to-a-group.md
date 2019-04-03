@@ -1,3 +1,4 @@
+## Connecting to another group
 1. Login to admin
 2. Make a user, through admin
 3. Set that user to active
@@ -8,4 +9,6 @@
 
 
 
-## To deactivate a node, deactivate the user!
+## To deactivate a node
+1. Go to the node
+2. deactivate the user
