@@ -1,4 +1,11 @@
 1. Login to admin
-2. Make a user
-3. Make a node and add that user
-4. Give the group you are connecting to the username and password you used to create the user
+2. Make a user, through admin
+3. Set that user to active
+4. Make a node and add that user
+5. Set the host to your buddy's host
+6. If they have a prefix, like 'api', set that in the prefix field, else leave it empty
+7. Give the group you are connecting to the username and password you used to create the user
+
+
+
+## To deactivate a node, deactivate the user!
