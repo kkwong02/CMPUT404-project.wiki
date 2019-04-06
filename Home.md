@@ -1,5 +1,7 @@
 Welcome to the CMPUT404-project wiki!
 
+Checkout our website [here!](https://frandzone.herokuapp.com/)
+
 Checkout our video [here!](https://youtu.be/2NxgAy0GY6A)
 
 
