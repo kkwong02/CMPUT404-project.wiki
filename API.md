@@ -4,6 +4,14 @@ The API is built using the DjangoRestFramework using generic ViewSet.
 
 The `list()` method of the class is used to return a list of all objects, `retrieve()` for a single object specified by the id in the url, and `create()` for creating a new object. These methods are left as the default of the parent class unless otherwise specified. For more information see the [django-rest-framework documentation.](https://www.django-rest-framework.org/api-guide/viewsets/)
 
+## Authentication
+Authentication is required for all API requests. This is done using basic authentication. 
+
+`Authorization: Basic base64_encoded_credentials`
+
+For any endpoints where a specific user must be authenticated, a additional header, X-User must be included.
+`X-User: url_of_user`
+
 ## PostViewSet
 Base on `ReadOnlyModelViewset`
 
@@ -32,7 +40,7 @@ example response:
       "content": "! [Image](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMsU1kW0n_cT5lF8ylhwyjLCZ4QV49q0CMwrC5svVJklHUr0m3)\r\n\r\n![what](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMsU1kW0n_cT5lF8ylhwyjLCZ4QV49q0CMwrC5svVJklHUr0m3)",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "carrol",
         "url": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
         "github": null
@@ -54,7 +62,7 @@ example response:
       "content": "contents adskj fdslajf sdakljf dsa",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/4dfcf759-73bf-4433-81ac-ee42bf57b1ce",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "johndoe",
         "url": "http://frandzone.herokuapp.com/api/author/4dfcf759-73bf-4433-81ac-ee42bf57b1ce",
         "github": null
@@ -76,7 +84,7 @@ example response:
       "content": "test",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "carrol",
         "url": "http://frandzone.herokuapp.com/api/author/f4f392b8-3dd5-453e-8abb-395c82a5c1c4",
         "github": null
@@ -111,7 +119,7 @@ example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a
   "content": "Hello world",
   "author": {
     "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
-    "host": null,
+    "host": "http://frandzone.herokuapp.com/",
     "displayName": "frandly-admin",
     "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
     "github": null
@@ -125,7 +133,7 @@ example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a
       "published": "2019-03-29T17:53:02.931432Z",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "frandly-admin",
         "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
         "github": null
@@ -138,7 +146,7 @@ example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a
       "published": "2019-03-29T17:53:14.960149Z",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "frandly-admin",
         "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
         "github": null
@@ -175,7 +183,7 @@ example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a
       "published": "2019-03-29T17:53:02.931432Z",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "frandly-admin",
         "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
         "github": null
@@ -188,7 +196,7 @@ example GET http://frandzone.herokuapp.com/api/posts/7eb2b66a-8542-4a56-8047-f2a
       "published": "2019-03-29T17:53:14.960149Z",
       "author": {
         "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
-        "host": null,
+        "host": "http://frandzone.herokuapp.com/",
         "displayName": "frandly-admin",
         "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
         "github": null
@@ -249,14 +257,14 @@ example GET http://frandzone.herokuapp.com/api/author:
   "authors": [
     {
       "id": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
-      "host": null,
+      "host": "http://frandzone.herokuapp.com/",
       "displayName": "cmput404team10",
       "url": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
       "github": null
     },
     {
       "id": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
-      "host": null,
+      "host": "http://frandzone.herokuapp.com/",
       "displayName": "frandly-admin",
       "url": "http://frandzone.herokuapp.com/api/author/b277b725-2964-486f-962e-6edd22358d0d",
       "github": null
@@ -275,7 +283,7 @@ example GET http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09
 ```json
 {
   "id": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
-  "host": null,
+  "host": "http://frandzone.herokuapp.com/",
   "displayName": "cmput404team10",
   "url": "http://frandzone.herokuapp.com/api/author/dd8454c4-7249-48a9-8cc2-09ba4aa41976",
   "github": null
@@ -316,6 +324,144 @@ response:
   "query": "friends",
   "author": "author_id",
   "authors": []
+}
+```
+
+### /author/{author_id}/posts
+Required the X-User header.
+
+|Method|Action|
+|---|---|
+|`GET`| Returns posts posted by {author_id} that are visible to user specified in X-User |
+
+Example responses
+
+`GET http://localhost:8000/api/author/bce6b38b-591d-4ca7-9c8e-96b50bf58cce/posts`
+
+```
+X-User: http://localhost:8000/api/author/b3fb9707-ab83-4d03-a2f3-5449ff769008
+```
+``` json
+{
+  "count": 2,
+  "size": 50,
+  "query": "posts",
+  "posts": [{
+    "id": "a9881828-23c5-41c1-a1d9-171ae532fb1f",
+    "title": "I have no frands",
+    "source": "http://localhost:8000/api/posts/a9881828-23c5-41c1-a1d9-171ae532fb1f",
+    "origin": "http://localhost:8000/api/posts/a9881828-23c5-41c1-a1d9-171ae532fb1f",
+    "description": "food",
+    "contentType": "text/plain",
+    "content": "sldkfjsdlkfjsdlkfj",
+    "author": {
+      "id": "http://localhost:8000/api/author/bce6b38b-591d-4ca7-9c8e-96b50bf58cce",
+      "host": "http://localhost:8000/api/",
+      "firstName": "",
+      "lastName": "",
+      "displayName": "quacklet",
+      "url": "http://localhost:8000/api/author/bce6b38b-591d-4ca7-9c8e-96b50bf58cce",
+      "github": null
+    },
+    "categories": [],
+    "comments": [],
+    "published": "2019-04-04T19:23:50.256738Z",
+    "visibility": "Private",
+    "visibleTo": ["quacker"],
+    "unlisted": false
+  },...
+}
+
+```
+
+## AuthorPostView
+
+## /author/posts
+|Method|Action|
+|---|---|
+|`GET`| Returns posts visible to user specified in X-User |
+|`POST`| Creates a new post with author specified in X-User. The author specified must match the author in the post body. |
+
+### Examples
+Both examples below use the following value for X-User:
+```
+X-User: http://localhost:8000/api/author/b3fb9707-ab83-4d03-a2f3-5449ff769008
+```
+
+#### GET request response
+``` 
+200 OK
+{
+  "count": 5,
+  "size": 50,
+  "query": "posts",
+  "posts": [{
+    "id": "2d329434-96d8-46e8-835a-084d0482d5b6",
+    "title": "sdkjfsdkjf",
+    "source": "http://localhost:8000/api/posts/2d329434-96d8-46e8-835a-084d0482d5b6",
+    "origin": "http://localhost:8000/api/posts/2d329434-96d8-46e8-835a-084d0482d5b6",
+    "description": "sdfsdf",
+    "contentType": "text/plain",
+    "content": "sdfsdfksddosdif",
+    "author": {
+      "id": "http://localhost:8000/api/author/b3fb9707-ab83-4d03-a2f3-5449ff769008",
+      "host": "http://localhost:8000/api/",
+      "firstName": "",
+      "lastName": "",
+      "displayName": "quacker",
+      "url": "http://localhost:8000/api/author/b3fb9707-ab83-4d03-a2f3-5449ff769008",
+      "github": null
+    },
+    "categories": [],
+    "comments": [],
+    "published": "2019-04-04T21:16:38.624046Z",
+    "visibility": "Public",
+    "visibleTo": [],
+    "unlisted": false
+  },...
+}
+```
+
+#### Post Example:
+
+Post body
+``` json
+{
+"query": "createPost",
+"post": {
+    "id": "069cc2ae-d9da-45e5-9604-9f133a2184fa",
+    "title": "Some post about chickens",
+    "source": "http://testhost.com/api/posts/069cc2ae-d9da-45e5-9604-9f133a2184fa",
+    "origin": "http://testhost.com/api/posts/069cc2ae-d9da-45e5-9604-9f133a2184fa",
+    "description": "ducks",
+    "contentType": "text/plain",
+    "content": "quack",
+    "author": {
+        "id": "http://testhost.com/api/posts/e31408a5-7ed4-41c2-bdc2-3cf8cdfc2e0c",
+        "host": "http://testhost.com/api/",
+        "firstName": "",
+        "lastName": "",
+        "displayName": "alien",
+        "url": "http://testhost.com/api/posts/e31408a5-7ed4-41c2-bdc2-3cf8cdfc2e0c",
+        "github": null
+    },
+    "categories": [],
+    "comments": [],
+    "published": "2019-04-04T03:38:39.886652Z",
+    "visibility": "Public",
+    "visibleTo": [],
+    "unlisted": false
+    }
+}
+```
+
+Response:
+```json
+200 OK
+{
+    "message": "Post created", 
+    "query": "createPost", 
+    "type": true
 }
 ```
 
