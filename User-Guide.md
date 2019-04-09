@@ -49,6 +49,9 @@ Go to your friends list, either through the feed or in your profile. Click `Dele
 # Following
 Follow or unfollow a user by clicking the `Follow` or `Unfollow` button. You may do so in their profile page, your Following page, or View All Users page.
 
+# Profile
+Expand the menu in the top right corner and click `Profile`. Here you will see your personal information and your own posts.
+
 # Account Settings
 Expand the menu in the top right corner and click `Account Settings`. Update your information and click `Update`.
 
